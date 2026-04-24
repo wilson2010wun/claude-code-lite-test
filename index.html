@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stocksight — Stock Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">▲</div>
+        <span>Stocksight</span>
+      </div>
+      <nav class="nav">
+        <a class="nav-item active" href="#"><span class="icon">■</span> Dashboard</a>
+        <a class="nav-item" href="#"><span class="icon">◎</span> Watchlist</a>
+        <a class="nav-item" href="#"><span class="icon">▲</span> Analyzer</a>
+        <a class="nav-item" href="#"><span class="icon">◆</span> Portfolio</a>
+        <a class="nav-item" href="#"><span class="icon">●</span> News</a>
+        <a class="nav-item" href="#"><span class="icon">⚙</span> Settings</a>
+      </nav>
+      <div class="upgrade-card">
+        <h4>Go Pro</h4>
+        <p>Unlock real-time data, AI insights, and unlimited alerts.</p>
+        <button class="btn btn-primary">Upgrade</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="text" placeholder="Search ticker, company, or news..." />
+          <span class="kbd">⌘K</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" title="Notifications">○</button>
+          <button class="icon-btn" title="Theme">☾</button>
+          <div class="avatar">WC</div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-left">
+          <div class="ticker-row">
+            <h1>AAPL</h1>
+            <span class="company">Apple Inc. · NASDAQ</span>
+            <span class="pill pill-up">▲ +1.42%</span>
+          </div>
+          <div class="price-row">
+            <span class="price">$234.18</span>
+            <span class="price-change up">+$3.28 today</span>
+          </div>
+          <div class="range-tabs">
+            <button class="range">1D</button>
+            <button class="range active">1W</button>
+            <button class="range">1M</button>
+            <button class="range">3M</button>
+            <button class="range">1Y</button>
+            <button class="range">5Y</button>
+            <button class="range">ALL</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Price</div>
+                <div class="chart-sub">Last 7 days · USD</div>
+              </div>
+              <div class="chart-legend">
+                <span class="dot dot-primary"></span> Price
+                <span class="dot dot-secondary"></span> SMA 20
+              </div>
+            </div>
+            <svg class="chart" viewBox="0 0 600 220" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="grid" stroke="#1f2937" stroke-dasharray="3 4">
+                <line x1="0" y1="40" x2="600" y2="40"/>
+                <line x1="0" y1="90" x2="600" y2="90"/>
+                <line x1="0" y1="140" x2="600" y2="140"/>
+                <line x1="0" y1="190" x2="600" y2="190"/>
+              </g>
+              <path d="M0,160 L50,150 L100,170 L150,130 L200,140 L250,110 L300,120 L350,95 L400,110 L450,75 L500,90 L550,60 L600,70 L600,220 L0,220 Z" fill="url(#area)" />
+              <path d="M0,160 L50,150 L100,170 L150,130 L200,140 L250,110 L300,120 L350,95 L400,110 L450,75 L500,90 L550,60 L600,70" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0,175 L50,170 L100,165 L150,155 L200,150 L250,140 L300,132 L350,122 L400,115 L450,105 L500,95 L550,85 L600,80" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 4" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><div class="stat-label">Market Cap</div><div class="stat-value">$3.52T</div><div class="stat-trend up">▲ 0.8%</div></div>
+        <div class="stat"><div class="stat-label">P/E Ratio</div><div class="stat-value">31.4</div><div class="stat-trend down">▼ 0.3%</div></div>
+        <div class="stat"><div class="stat-label">Dividend Yield</div><div class="stat-value">0.44%</div><div class="stat-trend neutral">—</div></div>
+        <div class="stat"><div class="stat-label">52W Range</div><div class="stat-value">$164 – $237</div><div class="stat-trend up">▲ Near high</div></div>
+        <div class="stat"><div class="stat-label">Volume</div><div class="stat-value">48.2M</div><div class="stat-trend up">▲ 12%</div></div>
+        <div class="stat"><div class="stat-label">Beta</div><div class="stat-value">1.24</div><div class="stat-trend neutral">—</div></div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>AI Analyzer</h3>
+            <span class="badge badge-new">NEW</span>
+          </div>
+          <div class="signal-row">
+            <div class="signal buy">
+              <div class="signal-label">Signal</div>
+              <div class="signal-value">BUY</div>
+            </div>
+            <div class="signal-meta">
+              <div><span>Confidence</span><strong>82%</strong></div>
+              <div><span>Horizon</span><strong>3–12 mo</strong></div>
+              <div><span>Risk</span><strong>Medium</strong></div>
+            </div>
+          </div>
+          <ul class="insights">
+            <li><span class="bullet up"></span> Earnings beat expectations for 4 consecutive quarters.</li>
+            <li><span class="bullet up"></span> Services revenue growing 14% YoY, margin expansion continues.</li>
+            <li><span class="bullet down"></span> iPhone unit sales softening in Greater China.</li>
+            <li><span class="bullet up"></span> Technical setup: bullish golden cross on daily chart.</li>
+          </ul>
+          <button class="btn btn-primary btn-block">Run Full Analysis</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Watchlist</h3>
+            <button class="btn btn-ghost">+ Add</button>
+          </div>
+          <table class="watchlist">
+            <thead>
+              <tr><th>Ticker</th><th>Price</th><th>Change</th><th>Chart</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MSFT</strong><span class="muted">Microsoft</span></td><td>$428.15</td><td class="up">+1.02%</td><td><svg viewBox="0 0 80 24" class="spark"><polyline points="0,18 10,16 20,17 30,12 40,14 50,9 60,11 70,6 80,8" fill="none" stroke="#34d399" stroke-width="2"/></svg></td></tr>
+              <tr><td><strong>NVDA</strong><span class="muted">NVIDIA</span></td><td>$132.77</td><td class="up">+3.45%</td><td><svg viewBox="0 0 80 24" class="spark"><polyline points="0,20 10,18 20,15 30,16 40,10 50,12 60,7 70,5 80,3" fill="none" stroke="#34d399" stroke-width="2"/></svg></td></tr>
+              <tr><td><strong>TSLA</strong><span class="muted">Tesla</span></td><td>$248.92</td><td class="down">-0.87%</td><td><svg viewBox="0 0 80 24" class="spark"><polyline points="0,6 10,9 20,7 30,11 40,10 50,14 60,13 70,16 80,18" fill="none" stroke="#f87171" stroke-width="2"/></svg></td></tr>
+              <tr><td><strong>GOOGL</strong><span class="muted">Alphabet</span></td><td>$178.40</td><td class="up">+0.52%</td><td><svg viewBox="0 0 80 24" class="spark"><polyline points="0,14 10,13 20,15 30,12 40,13 50,10 60,11 70,8 80,9" fill="none" stroke="#34d399" stroke-width="2"/></svg></td></tr>
+              <tr><td><strong>AMZN</strong><span class="muted">Amazon</span></td><td>$198.11</td><td class="down">-0.22%</td><td><svg viewBox="0 0 80 24" class="spark"><polyline points="0,10 10,11 20,9 30,12 40,11 50,13 60,12 70,14 80,13" fill="none" stroke="#f87171" stroke-width="2"/></svg></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card news">
+        <div class="card-header">
+          <h3>Latest News</h3>
+          <div class="filters">
+            <button class="chip active">All</button>
+            <button class="chip">Earnings</button>
+            <button class="chip">Macro</button>
+            <button class="chip">Tech</button>
+          </div>
+        </div>
+        <ul class="news-list">
+          <li>
+            <div class="news-meta"><span class="src">Bloomberg</span> · <span>2h ago</span></div>
+            <div class="news-title">Apple expands AI features to more regions ahead of iOS update.</div>
+            <div class="news-tags"><span class="tag">AAPL</span><span class="tag">AI</span></div>
+          </li>
+          <li>
+            <div class="news-meta"><span class="src">Reuters</span> · <span>4h ago</span></div>
+            <div class="news-title">Fed minutes hint at slower pace of rate cuts into next year.</div>
+            <div class="news-tags"><span class="tag">Macro</span><span class="tag">Rates</span></div>
+          </li>
+          <li>
+            <div class="news-meta"><span class="src">WSJ</span> · <span>6h ago</span></div>
+            <div class="news-title">NVIDIA unveils next-gen data center GPUs, shares hit record high.</div>
+            <div class="news-tags"><span class="tag">NVDA</span><span class="tag">Earnings</span></div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
